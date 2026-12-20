@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e7e7e1">
+<meta name="description" content="UIAPduino用のDTMF送信パッド。0〜9、A〜FのキーでスマートフォンのスピーカーからDTMF音を出せます。">
+<title>DTMF Pad for UIAPduino</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f55326' rx='10'/%3E%3Cpath d='M8 17v6m6-12v18m6-23v28m6-21v14m6-10v6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#242826;--accent:#e84916;--gap:clamp(10px,1.7vh,15px);--key:clamp(55px,9.5vh,87px)}
+body{margin:0;color:var(--ink);font:16px Arial,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;
+ background:radial-gradient(ellipse at 45% 20%,#f6f6f2 0,#dedfd9 80%);min-height:100vh;min-height:100svh;
+ display:grid;place-items:center;padding:16px 12px;
+ padding:max(16px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+button,input{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{display:grid;place-items:center;border:none;padding:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid #0077ba;outline-offset:3px}
+svg{display:block;flex:none}
+main{width:min(100%,430px);min-width:0;padding:clamp(17px,5.4vw,27px);border-radius:34px;
+ background:linear-gradient(120deg,#f5f5ef,#e5e5de 80%);border:1px solid #bbbdb5;
+ box-shadow:inset 0 2px 2px #fff,inset -1px -2px 3px #a2a69b70,0 5px 0 #b9bbb2,0 6px 1px #9a9c94,0 23px 45px -10px #21262142,0 7px 10px #20241f19;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+header,.brand,.level,.readout,.hint{display:flex;align-items:center}
+header{justify-content:space-between;gap:16px}
+.brand{gap:11px}
+.logo{width:42px;height:42px}
+h1{font-size:26px;letter-spacing:-1px;margin:0;font-weight:750;line-height:1.05;white-space:nowrap}
+.brand small{display:block;font-size:12px;letter-spacing:.65px;margin-top:3px;font-weight:600;color:#62665e}
+.grill{margin-left:auto;width:72px;height:32px;background:radial-gradient(circle,#545853 1.25px,#a3a49e 1.55px,transparent 2px) 0 0/8px 8px;filter:drop-shadow(0 1px 0 white)}
+#help{width:40px;height:40px;border-radius:50%;color:#50554f;background:#eeeee8;box-shadow:inset 0 1px 1px white,0 1px 2px #0002,0 0 0 1px #c4c5bd}
+#help:active{box-shadow:inset 0 1px 4px #0003}
+.screen{position:relative;isolation:isolate;overflow:hidden;margin:clamp(16px,2.8vh,25px) 0 clamp(20px,3vh,26px);
+ height:clamp(90px,14.3vh,126px);background:#122526;border-radius:17px;border:4px solid #2b302e;
+ box-shadow:inset 0 3px 9px #0009,0 2px 1px #fff,0 -1px 1px #91958c;color:#acf7d2}
+.screen::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#b8f8d90c 1px,transparent 1px) center/16px 100%,linear-gradient(#b8f8d90c 1px,transparent 1px) center/100% 16px}
+.readout{padding:13px 15px 0;gap:8px;font-weight:bold;font-size:14px;letter-spacing:.02em}
+.led{width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 8px currentColor}
+#freq{margin-left:auto;font:600 14px ui-monospace,Consolas,monospace;white-space:nowrap;color:#95c8b6}
+#state{white-space:nowrap}
+#trace{position:absolute;width:100%;height:62%;bottom:5%;left:0;filter:drop-shadow(0 0 3px #58ffb860);color:#72e1b5}
+.live #freq,.live #trace{color:#a0ffce}
+.live .led{color:#65ff9d}
+#pad{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--gap) + 3px) var(--gap);touch-action:none}
+.key{position:relative;height:var(--key);font-size:clamp(28px,8.6vw,36px);font-weight:600;line-height:1;
+ --face:#fdfdf9;--bottom:#efefe9;--edge:#c2c2ba;--border:#bebfb8;
+ background:linear-gradient(155deg,var(--face) 15%,var(--bottom) 95%);border-radius:17px;
+ border:1px solid var(--border);box-shadow:inset 0 2px 1px #ffffff52,0 4px 0 -1px var(--edge),0 4px 0 var(--border),0 6px 5px #292c222b;
+ touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.key.alpha{--face:#454b49;--bottom:#343938;--border:#292f2d;--edge:#242927;color:white;font-size:clamp(25px,7.7vw,32px)}
+.key.alias{--face:#ff672f;--bottom:#ef4814;--edge:#bb370d;--border:#c43f14;color:white;font-size:clamp(25px,7.7vw,32px)}
+.key small{position:absolute;right:12%;top:10%;font-size:.52em;font-weight:600}
+.key[data-k="5"]::after{content:"";position:absolute;width:14px;height:3px;border-radius:3px;background:#cdcec7;bottom:11%;box-shadow:0 1px white}
+.key[aria-pressed="true"]{transform:translateY(4px);box-shadow:inset 0 3px 7px #20221b35,0 1px 1px #fff;filter:brightness(.91)}
+.level{margin-top:clamp(20px,3vh,29px);gap:13px}
+#sound{height:42px;width:36px;border-radius:8px}
+#sound .quiet,#sound.muted .loud{display:none}
+#sound.muted .quiet{display:block}
+label{font-size:14px;font-weight:700;white-space:nowrap}
+output{font:600 16px ui-monospace,Consolas,monospace;width:4ch;text-align:right}
+input{--v:50%;appearance:none;-webkit-appearance:none;height:38px;flex:1;min-width:0;width:0;margin:0;background:transparent;touch-action:pan-y}
+input::-webkit-slider-runnable-track{height:7px;background:linear-gradient(to right,var(--accent) var(--v),#c3c6be var(--v));border-radius:9px;box-shadow:inset 0 1px 2px #0002,0 1px #fff}
+input::-moz-range-track{height:7px;background:linear-gradient(to right,var(--accent) var(--v),#c3c6be var(--v));border-radius:9px}
+input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;margin-top:-8.5px;background:#333936;border:2px solid #515752;box-shadow:0 2px 4px #1316104a}
+input::-moz-range-thumb{width:21px;height:21px;border-radius:50%;background:#333936;border:2px solid #515752;box-shadow:0 2px 4px #1316104a}
+.hint{justify-content:center;gap:7px;margin:clamp(9px,1.8vh,15px) 0 0;font-size:13px;color:#5c615a;font-weight:500}
+@media(pointer:coarse){
+ .foot{display:grid;align-items:center;min-height:48px}
+ main .hint,#enable{margin-top:0}
+}
+[hidden]{display:none!important}
+#enable{width:100%;border-radius:12px;font-size:15px;font-weight:700;color:#fff;background:#303935;min-height:44px}
+dialog{color:var(--ink);background:#fafaf6;border:0;border-radius:24px;width:min(90vw,390px);padding:25px;box-shadow:0 14px 50px #0003}
+dialog::backdrop{background:#17211ec0}
+dialog h2{margin:0;font-size:21px}
+dialog p{font-size:15px;line-height:1.7}
+dialog button{width:100%;height:44px;border-radius:12px;background:#323836;color:white;font-weight:bold}
+@supports(height:1svh){
+ :root{--gap:clamp(9px,1.7svh,15px);--key:clamp(53px,9.5svh,87px)}
+ .screen{height:clamp(87px,14svh,126px);margin:clamp(14px,2.6svh,24px) 0 clamp(18px,3svh,26px)}
+}
+@media(max-width:480px){
+ body{padding-left:max(9px,env(safe-area-inset-left));padding-right:max(9px,env(safe-area-inset-right))}
+ main{border-radius:28px;padding:clamp(15px,4.7vw,22px)}
+ .key{border-radius:15px}
+}
+@media(max-width:365px){
+ .readout{padding:10px 10px 0;font-size:12px}
+ #freq{font-size:12px}
+ .grill{width:32px}
+ header{gap:6px}
+ .level{gap:8px}
+ h1{font-size:23px}
+ .logo{width:36px}
+}
+@media(max-height:680px){
+ body{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ main{padding:15px}
+ .hint{margin-top:4px}
+ .level{margin-top:14px}
+ .screen{margin:12px 0 16px;height:82px}
+ .readout{padding-top:8px}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:550px){
+ main{width:min(96vw,820px);display:grid;grid-template-columns:2fr 2.4fr;gap:10px 20px;padding:17px}
+ header,.screen,.level,.foot{grid-column:1;margin:0}
+ .hint{margin:0}
+ #enable{margin:0;font-size:13px}
+ .grill{display:none}
+ #pad{grid-column:2;grid-row:1/5;--gap:10px;--key:clamp(48px,18svh,82px);align-content:center}
+ .screen{height:clamp(80px,30svh,135px);align-self:center}
+ .readout{font-size:12px;padding:10px 8px 0;gap:4px}
+ #freq{font-size:12px}
+ .level{gap:6px}
+ .hint{font-size:12px}
+ .key{font-size:26px;border-radius:12px}
+}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="brand">
+   <svg class="logo" viewBox="0 0 42 42" aria-hidden="true">
+    <rect width="42" height="42" rx="12" fill="#f45421"/>
+    <path d="M8 18v6m6.5-11v16M21 7v28m6.5-21v14M34 18v6" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"/>
+   </svg>
+   <div><h1>DTMF Pad</h1><small>for UIAPduino</small></div>
+  </div>
+  <div class="grill" aria-hidden="true"></div>
+  <button id="help" aria-label="使い方" aria-haspopup="dialog">
+   <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+    <path d="M8 8a4 4 0 1 1 6.2 3.34Q12 12.7 12 15M12 19h.01"/>
+   </svg>
+  </button>
+ </header>
+ <section class="screen" aria-label="送信モニター">
+  <div class="readout" role="status"><span class="led"></span><span id="state">待機中</span><span id="freq">DTMF</span></div>
+  <svg id="trace" viewBox="0 0 360 80" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+   <path d="M0 40H360" stroke-dasharray="2 5" opacity=".44"/>
+   <path id="echo" opacity=".38" stroke-width="1.7"/>
+   <path id="wave" stroke-width="2.1" stroke-linejoin="round"/>
+  </svg>
+ </section>
+ <div id="pad" role="group" aria-label="DTMFキー"></div>
+ <div class="level">
+  <button id="sound" aria-label="消音" aria-pressed="false">
+   <svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+    <path class="loud" d="M15.6 8.6a5 5 0 0 1 0 6.8M18.5 5.6a9 9 0 0 1 0 12.8"/>
+    <path class="quiet" d="m16 9 6 6m0-6-6 6"/>
+   </svg>
+  </button>
+  <label for="volume">音量</label>
+  <input id="volume" type="range" min="0" max="100" step="1" value="50">
+  <output for="volume" id="percent">50%</output>
+ </div>
+ <div class="foot">
+ <button id="enable" hidden>タップして音を有効にする</button>
+ <p class="hint">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <path d="M6 9a5 5 0 1 1 9-3M9 14V7a1.6 1.6 0 0 1 3.2 0v4l6 1.7q2.2.6 1.6 3.5L18.6 21H10l-5.5-6a1.65 1.65 0 0 1 2.3-2.3L9 14.6"/>
+  </svg>
+  <span id="hint">キーを押している間、音が鳴ります</span>
+ </p>
+ </div>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <h2 id="guideTitle">使い方</h2>
+ <p>「タップして音を有効にする」が表示されたら、最初に一度タップします。</p>
+ <p>スマホのスピーカーをUIAPduino側のマイクに近づけ、キーを押してください。押している間だけ、2つの周波数の音を同時に出します。</p>
+ <p>短いタップで反応しないときは、まず0.2秒ほど押してみてください。別のキーを押す前に、一度指を離します。</p>
+ <p><b>E は ＊、F は ＃</b> の音です。パソコンでは数字と A〜F のキーも使えます。</p>
+ <p>音が出ないときは、端末のメディア音量と消音設定、イヤホンやBluetoothへの出力を確認してください。</p>
+ <form method="dialog"><button>閉じる</button></form>
+</dialog>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const pad = el('pad'), volume = el('volume'), guide = el('guide');
+const screenPanel = document.querySelector('.screen');
+const rows = [697,770,852,941], columns = [1209,1336,1477,1633];
+const keys = new Map();
+const symbols = {E:'＊', F:'＃'};
+let audio, master, active = null, previousVolume = 50, animation = 0, nextStart = 0;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+// The idle trace is decorative. During playback, plot the two-tone sum.
+function draw(t=0) {
+  const live = active && +volume.value && audio?.state === 'running';
+  let path = '', echo = '';
+  for(let x=0; x<=360; ++x){
+    const u=x/360, phase=2*Math.PI*u;
+    const strength=Math.sin(Math.PI*u)**2;
+    const a=live ? phase*active.low*.008-t*.004 : phase*4.5;
+    const b=live ? phase*active.high*.008-t*.006 : phase*6.5;
+    const y=live ? 17*(Math.sin(a)+Math.sin(b))*(.65+.35*strength)
+                 : (1+29*strength)*Math.cos(a+Math.PI/2);
+    const z=live ? 0 : (1+21*strength)*Math.sin(b-Math.PI/2);
+    path+=(x?'L':'M')+x+' '+(40+y).toFixed(1);
+    if(!live) echo+=(x?'L':'M')+x+' '+(40+z).toFixed(1);
+  }
+  el('wave').setAttribute('d',path);
+  el('echo').setAttribute('d',echo);
+  if(live && !reduced.matches) animation=requestAnimationFrame(draw);
+}
+
+function display(error=false){
+  const unlock = matchMedia('(pointer: coarse)').matches && audio?.state!=='running' && !error && +volume.value>0 && !active;
+  el('enable').hidden=!unlock;
+  document.querySelector('.hint').hidden=unlock;
+  const sounding = active && audio?.state === 'running';
+  const muted = +volume.value === 0;
+  screenPanel.classList.toggle('live',!!sounding && !muted);
+  el('state').textContent = error ? '再生できません' : muted ? '消音中' :
+    active ? (sounding ? '送信中  ' : '準備中  ')+active.key : '待機中';
+  el('freq').textContent = active ? active.low+' + '+active.high+' Hz' : 'DTMF';
+  el('hint').textContent = error ? '音声設定を確認して再度押してください' :
+    muted ? '音量を上げると音が鳴ります' : 'キーを押している間、音が鳴ります';
+  cancelAnimationFrame(animation);
+  draw();
+}
+
+function setLevel(save=true){
+  const v=+volume.value;
+  if(v) previousVolume=v;
+  el('percent').textContent=v+'%';
+  volume.style.setProperty('--v',v+'%');
+  volume.setAttribute('aria-valuetext',v+'%');
+  el('sound').classList.toggle('muted',!v);
+  el('sound').setAttribute('aria-pressed',String(!v));
+  if(master) master.gain.setTargetAtTime(v/100*.45,audio.currentTime,.004);
+  if(save) try { localStorage.setItem('uiap-dtmf-volume',String(v)); } catch {}
+  display();
+}
+
+function initAudio(){
+  if(audio && audio.state!=='closed') return;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  audio=new Audio({latencyHint:'interactive'});
+  master=audio.createGain();
+  master.gain.value=+volume.value/100*.45;
+  master.connect(audio.destination);
+  nextStart=0;
+  audio.onstatechange=()=>{
+    if(active && audio.state!=='running') stopTone();
+    else display();
+  };
+}
+
+// Some mobile browsers only unlock audio on touch release. Never replay a released key.
+function enableAudio(){
+  try {
+    initAudio();
+    audio.resume().then(()=>display()).catch(()=>display(true));
+  } catch { display(true); }
+}
+el('enable').onclick=enableAudio;
+window.addEventListener('touchend',()=>{
+  if(!active && audio && audio.state!=='running') enableAudio();
+},{passive:true});
+
+function startTone(key,owner){
+  if(active || guide.open || !keys.has(key)) return;
+  const tone = active = {...keys.get(key), key, owner, nodes:[]};
+  tone.button.setAttribute('aria-pressed','true');
+  if(!+volume.value){display();return;}
+  try {
+    initAudio();
+    if(audio.state!=='running'){
+      audio.resume().catch(()=>{ if(active===tone) stopTone(true); });
+    }
+    tone.gate=audio.createGain();
+    tone.gate.connect(master);
+    tone.start=Math.max(nextStart,audio.currentTime);
+    tone.gate.gain.setValueAtTime(0,tone.start);
+    tone.gate.gain.linearRampToValueAtTime(1,tone.start+.004);
+    for(const frequency of [tone.low,tone.high]){
+      const node=audio.createOscillator();
+      node.type='sine';
+      node.frequency.value=frequency;
+      node.connect(tone.gate);
+      tone.nodes.push(node);
+      node.start(tone.start);
+    }
+    display();
+  } catch {stopTone(true);}
+}
+
+function stopTone(error=false){
+  if(!active) return;
+  const old=active;
+  active=null;
+  old.button.setAttribute('aria-pressed','false');
+  if(old.gate){
+    const now=audio.currentTime;
+    const gain=old.gate.gain;
+    const immediate=audio.state!=='running' || now<=old.start;
+    nextStart=immediate ? Math.max(nextStart,now) : now+.006;
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(immediate ? 0 : Math.min(1,(now-old.start)/.004),now);
+    gain.linearRampToValueAtTime(0,nextStart);
+    for(const osc of old.nodes){
+      osc.onended=()=>{osc.disconnect();old.gate.disconnect();};
+      osc.stop(nextStart);
+    }
+    if(immediate) old.gate.disconnect();
+  }
+  display(error);
+}
+
+function release(owner){ if(active?.owner===owner) stopTone(); }
+
+// The physical keypad layout determines the row and column frequencies.
+[...'123A456B789CE0FD'].forEach((key,i)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='key'+(symbols[key]?' alias':i%4===3?' alpha':'');
+  button.dataset.k=key;
+  button.textContent=key;
+  if(symbols[key]){
+    const mark=document.createElement('small');
+    mark.textContent=symbols[key];
+    button.append(mark);
+    button.setAttribute('aria-label',key+(key==='E'?' アスタリスク':' シャープ'));
+  }
+  button.setAttribute('aria-pressed','false');
+  keys.set(key,{button,low:rows[Math.floor(i/4)],high:columns[i%4]});
+  button.addEventListener('pointerdown',event=>{
+    if(event.button!==0) return;
+    event.preventDefault();
+    if(active || !event.isPrimary) return;
+    try {button.setPointerCapture(event.pointerId);} catch {}
+    startTone(key,event.pointerId);
+  });
+  button.addEventListener('lostpointercapture',e=>release(e.pointerId));
+  button.addEventListener('pointermove',e=>{
+    if(active?.owner!==e.pointerId) return;
+    const r=button.getBoundingClientRect();
+    if(!(e.buttons&1) || e.clientX<r.left-5 || e.clientX>r.right+5 ||
+       e.clientY<r.top-5 || e.clientY>r.bottom+5) stopTone();
+  });
+  // Screen readers can issue clicks without pointer or keyboard events.
+  button.addEventListener('click',e=>{
+    if(e.detail!==0 || e.pointerType || active) return;
+    const owner=Symbol();
+    startTone(key,owner);
+    setTimeout(()=>release(owner),200);
+  });
+  pad.append(button);
+});
+pad.addEventListener('contextmenu',e=>e.preventDefault());
+for(const name of ['pointerup','pointercancel'])
+  window.addEventListener(name,e=>release(e.pointerId),true);
+window.addEventListener('keydown',e=>{
+  if(guide.open || e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+  if(e.key==='Escape'){stopTone();return;}
+  let key=e.key.toUpperCase();
+  if(key==='*') key='E';
+  if(key==='#') key='F';
+  if(e.key===' ' || e.key==='Enter') key=e.target.dataset?.k;
+  if(!keys.has(key)) return;
+  e.preventDefault();
+  if(!e.repeat) startTone(key,e.code || e.key);
+});
+window.addEventListener('keyup',e=>release(e.code || e.key));
+for(const name of ['blur','pagehide']) window.addEventListener(name,()=>stopTone());
+document.addEventListener('visibilitychange',()=>{if(document.hidden) stopTone();});
+el('help').onclick=()=>{stopTone();guide.showModal();};
+el('sound').onclick=()=>{
+  if(active) stopTone();
+  volume.value=+volume.value ? 0 : previousVolume;
+  setLevel();
+};
+volume.oninput=()=>{
+  if(active && (!active.gate || !+volume.value)) stopTone();
+  setLevel();
+};
+try {
+  const saved=localStorage.getItem('uiap-dtmf-volume');
+  if(saved!==null && /^([0-9]{1,2}|100)$/.test(saved)) volume.value=saved;
+} catch {}
+setLevel(false);
+</script>
+</body>
+</html>
