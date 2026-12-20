@@ -116,6 +116,205 @@ dialog button{width:100%;height:44px;border-radius:12px;background:#323836;color
  .hint{font-size:12px}
  .key{font-size:26px;border-radius:12px}
 }
+
+/* Show the QR code alongside the keypad on desktop. */
+.mobile-link{display:none}
+@media (hover:hover) and (pointer:fine), (min-width:1024px) and (min-height:540px){
+ body{align-content:center;justify-content:center;grid-template-columns:minmax(0,430px);gap:30px}
+ .mobile-link{display:grid;justify-items:center;gap:14px;width:241px;max-width:100%;
+   padding:21px 17px 19px;background:#f7f7f2;border:1px solid #c5c7be;border-radius:22px;
+   box-shadow:inset 0 1px 1px #fff,0 3px 0 #c8cac1,0 10px 24px #21262112}
+ .mobile-link h2{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;line-height:1.4}
+ .mobile-link svg{color:var(--accent)}
+ .mobile-link img{display:block;width:205px;max-width:100%;height:auto;border-radius:11px;
+   box-shadow:0 0 0 1px #dedfd8;image-rendering:pixelated}
+ .mobile-link p{margin:0;text-align:center;font-size:14px;line-height:1.65;color:#535851}
+ @media (min-width:760px) and (min-height:521px){
+  body{grid-template-columns:430px 241px;column-gap:clamp(24px,4vw,64px)}
+ }
+ @media (orientation:landscape) and (max-height:520px) and (min-width:550px){
+  body{grid-template-columns:minmax(0,820px)}
+  main{max-width:100%}
+ }
+}
+/* Switch between the original panel and the illustrated control desk. */
+#look{margin-left:auto;display:flex;gap:6px;align-items:center;justify-content:center;
+ border:1px solid #b9bdb6;color:#26332e;background:#fafaf4;font-weight:700;
+ border-radius:16px;padding:0 12px;min-height:40px;font-size:13px;white-space:nowrap;
+ box-shadow:0 2px 2px #12261816,inset 0 1px white;touch-action:manipulation}
+#look svg{color:#d94a19}
+#look:hover{border-color:#969d92}
+#look:active{transform:translateY(1px)}
+#look:focus-visible{outline:3px solid #00a6db;outline-offset:3px}
+header{gap:10px}
+#workshop,.robot-only,.robot #look .classic-only,.robot .mobile-link{display:none}
+.robot #look .robot-only,.robot #workshop{display:block}
+.robot{color-scheme:dark;--ink:#f4f7ff;--accent:#66efd3;color:var(--ink);
+ background:radial-gradient(ellipse at 32% 20%,#202e60 0%,#121c3d 52%,#0a1027 100%);
+ grid-template-columns:minmax(0,510px);justify-content:center;align-content:center;gap:0;
+ padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.robot main{display:flex;flex-direction:column;width:100%;max-width:none;padding:0;min-width:0;
+ background:none;border:0;box-shadow:none;border-radius:0;--gap:clamp(8px,1.5svh,14px);
+ --key:clamp(48px,8.4svh,82px)}
+.robot header{margin-bottom:clamp(12px,2.1svh,22px)}
+.robot .brand small,.robot .hint{color:#c6d3ed}
+.robot #look,.robot #help{background:#26355c;color:#f2f7ff;border:1px solid #52668d;box-shadow:inset 0 1px #ffffff0f}
+.robot #look svg{color:#80f4df}
+.robot #look:hover,.robot #help:hover{background:#35456e}
+.robot #look{padding:0 15px}
+.robot #workshop{position:relative;isolation:isolate}
+#scene{width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1px #586da3,0 6px 20px #060b2426}
+.robot .screen{background:none;height:clamp(40px,6.4svh,56px);padding:0;box-shadow:none;border:0;margin:0;display:flex;align-items:center;border-radius:0}
+.robot .screen::before,.robot #trace{display:none}
+.robot .readout{width:100%;padding:0 5px;color:#82f5d9;font-size:14px}
+.robot #freq{color:#bbcff6}
+.robot .live #freq{color:#89ffe6}
+.robot .key{--face:#384d7c;--bottom:#293964;--border:#536b9a;--edge:#17223f;
+ color:white;font-size:clamp(25px,7.7vw,34px);border-radius:16px;
+ box-shadow:inset 0 1px 1px #ffffff20,0 4px 0 -1px var(--edge),0 4px 0 #0b132a,0 6px 8px #040d241a}
+.robot .key.alpha{--face:#3adbc6;--bottom:#25bfaf;--border:#79fae1;--edge:#128581;color:#062c37}
+.robot .key.alias{--face:#ffaf71;--bottom:#ff8855;--border:#ffc795;--edge:#bc4d30;color:#3d1a18}
+.robot .key[data-k="5"]::after{background:#91abdc;box-shadow:none}
+.robot .key[aria-pressed="true"]{filter:none;color:#101c38;background:#ffed93;border-color:#fff3b1;
+ box-shadow:0 0 22px #ffce5580,inset 0 3px 5px #b17a222e}
+.robot .level{margin-top:clamp(13px,2.3svh,22px);color:#edf5ff}
+.robot input::-webkit-slider-runnable-track{background:linear-gradient(to right,#61edd5 var(--v),#455785 var(--v));box-shadow:none}
+.robot input::-moz-range-track{background:linear-gradient(to right,#61edd5 var(--v),#455785 var(--v))}
+.robot input::-webkit-slider-thumb{background:#fff;border:2px solid #efffff}
+.robot input::-moz-range-thumb{background:#fff;border:2px solid #efffff}
+.robot #enable{background:#7df6dd;color:#0d243a}
+.robot dialog{color:#23304c;background:#f7faff}
+.robot dialog button{background:#253455}
+.robot .foot{display:grid;min-height:45px;align-items:center}
+.robot .hint{margin:0}
+.robot .robot-only.note{display:block}
+#workshop-qr{display:none}
+@media(max-width:395px){
+ header,.brand{gap:7px}
+ h1{font-size:22px}
+ .logo{width:35px;height:35px}
+ #look,.robot #look{font-size:12px;padding:0 8px;gap:4px}
+ #help{height:37px;width:37px;flex-shrink:0}
+ .robot .key{border-radius:13px}
+}
+@media(max-width:359px){
+ #look svg,.robot #look svg.robot-only{display:none}
+ .brand small{font-size:10px}
+ h1{font-size:20px}
+ .logo{width:31px;height:31px}
+ .robot .hint{font-size:12px}
+ .robot .readout,.robot #freq{font-size:12px}
+}
+@media(max-height:720px) and (orientation:portrait){
+ .robot main{--key:clamp(43px,8.1svh,57px);--gap:8px}
+ .robot header{margin-bottom:10px}
+ .robot #scene{max-height:26svh;background:#15214a}
+ .robot .screen{height:36px}
+ .robot .level{margin-top:10px}
+ .robot .foot{min-height:36px}
+ .robot #enable{min-height:37px}
+}
+@media(min-width:850px) and (min-height:521px), (min-width:580px) and (max-height:520px) and (orientation:landscape){
+ .robot{grid-template-columns:minmax(0,1080px);padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+ .robot main{display:grid;grid-template-columns:minmax(318px,1fr) minmax(0,1.52fr);
+ column-gap:clamp(26px,4vw,58px);
+ --key:clamp(63px,9.7svh,85px);--gap:clamp(10px,1.7svh,16px)}
+ .robot header{grid-column:1/-1;grid-row:1;gap:15px;padding-bottom:20px;border-bottom:1px solid #899fd934;margin-bottom:clamp(22px,4svh,42px)}
+ .robot #workshop{grid-area:2/2/8/3;align-self:center}
+ .robot #pad{grid-area:3/1/4/2;align-self:end}
+ .robot .screen{grid-area:4/1/5/2;align-self:center;height:44px;margin-top:10px}
+ .robot .level{grid-area:5/1/6/2;align-self:start;margin:0}
+ .robot .foot{grid-area:6/1/7/2}
+ .robot #workshop{grid-row:2/8}
+ .robot main{grid-template-rows:auto 1fr auto auto auto auto 1fr}
+ .robot .foot{align-self:start}
+ .robot #workshop-qr{display:flex;gap:clamp(16px,2.3vw,30px);align-items:center;justify-content:center;margin-top:clamp(20px,3.6svh,34px)}
+ #workshop-qr img{background:white;border-radius:12px;width:164px;height:164px;image-rendering:pixelated}
+ #workshop-qr h2{font-size:19px;display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#edf5ff}
+ #workshop-qr h2 svg{color:#7df6dd}
+ #workshop-qr p{font-size:14px;line-height:1.8;margin:0;color:#c3cfec}
+ #workshop-qr .url{color:#91ebdf;font:12px ui-monospace,monospace;margin-top:12px;display:block;overflow-wrap:anywhere}
+}
+@media(min-width:580px) and (max-height:520px) and (orientation:landscape){
+ .robot{padding:9px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));grid-template-columns:minmax(0,940px)}
+ .robot main{--key:clamp(41px,15svh,67px);--gap:8px;grid-template-columns:1fr 1.14fr;grid-template-rows:auto 1fr auto auto auto;column-gap:20px}
+ .robot header{grid-area:1/2/2/3;gap:7px;padding:0;border:none;margin-bottom:9px}
+ .robot #workshop{grid-area:2/2/3/3}
+ .robot #workshop-qr{display:none}
+ .robot #scene{max-height:46svh}
+ .robot #pad{grid-area:1/1/4/2;align-self:center}
+ .robot .screen{grid-area:3/2/4/3;margin:0;height:34px}
+ .robot .level{grid-area:4/1/5/2;margin:0}
+ .robot .foot{grid-area:4/2/5/3;min-height:35px}
+ .robot .key{font-size:25px;border-radius:11px}
+ .robot #look{padding:0 9px}
+ .robot .logo{width:32px;height:32px}
+ .robot h1{font-size:20px}
+ .robot .brand small{font-size:10px}
+ .robot .hint{font-size:12px}
+ .robot #enable{min-height:36px}
+}
+@media (max-width:720px) and (orientation:landscape) and (max-height:520px){
+ #look svg,.robot #look svg.robot-only{display:none}
+ .brand{gap:5px}
+ h1{font-size:19px}
+ .brand small{font-size:10px}
+ .logo{width:30px}
+ #look{padding:0 6px;font-size:11px}
+ .robot header,header{gap:5px}
+}
+@media (max-width:849px) and (min-height:521px) and (hover:hover) and (pointer:fine){
+ .robot #workshop-qr{display:flex;align-items:center;gap:18px;justify-content:center;margin-top:22px}
+ .robot #workshop{display:contents}
+ #workshop-qr{order:9}
+ #workshop-qr img{border-radius:10px;width:164px;height:164px}
+ #workshop-qr h2{display:flex;gap:5px;font-size:16px}
+ #workshop-qr p{font-size:13px}
+ #workshop-qr .url{display:none}
+}
+@media (pointer:coarse) and (max-width:1023px){
+ .robot #workshop-qr{display:none}
+}
+/* Motion is tied to local audio playback. The scene is not a receiver. */
+#scene #head{transform-origin:0px 193px}
+#scene #eyes{transform-origin:0px 132px}
+#scene #armL,#scene #armR{transform-origin:0px 0px}
+#scene #star{transform-origin:0px 50px}
+#scene #torso{transform-origin:0px 270px}
+#scene .bulb{transition:color .28s,opacity .2s}
+#scene .lit rect{fill:#ffe780;stroke:#ffbf20;stroke-width:2.5px}
+#scene .lit text{fill:#111d3d}
+#scene.playing #waves{stroke:#fff69e}
+#scene.playing #eyes rect{fill:#fff6a8}
+#scene.playing #armR{transform:rotate(-89deg)}
+#scene.playing #armL{transform:rotate(43deg)}
+#scene.playing #head{transform:rotate(var(--tilt,6deg))}
+#scene.playing #star{filter:drop-shadow(0 0 9px #ffe259)}
+@media (prefers-reduced-motion:no-preference){
+ .robot #eyes{animation:blink 5.3s infinite}
+ .robot #scene:not(.playing) #head{animation:curious 6s ease-in-out infinite}
+ .robot #scene:not(.playing) .bulb:nth-child(3n+1){animation:gleam 2.7s ease-in-out infinite alternate}
+ .robot #scene:not(.playing) .bulb:nth-child(3n+2){animation:gleam 2.7s -1.5s ease-in-out infinite alternate}
+ .robot .twinkle{animation:gleam 2.8s ease-in-out infinite alternate}
+ .robot .twinkle:nth-child(even){animation-delay:-2s}
+ #scene.playing #armR{animation:waveArm .52s ease-in-out infinite alternate}
+ #scene.playing #armL{animation:swingArm .56s ease-in-out infinite alternate}
+ #scene.playing #torso{animation:bob .52s ease-in-out infinite alternate}
+ #scene.playing #star{animation:pulse .61s ease-in-out infinite alternate}
+ #scene.playing #waves path{animation:spread .86s linear infinite}
+ #scene.playing #waves path:nth-child(2){animation-delay:-.68s}
+ #scene.playing #waves path:nth-child(3){animation-delay:-.5s}
+ #scene.playing .bulb{animation:chase 1.1s ease-in-out infinite;animation-delay:var(--lag)}
+}
+@keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.1)}}
+@keyframes curious{0%,28%,80%,100%{transform:rotate(0)}50%,64%{transform:rotate(4deg)}}
+@keyframes gleam{from{opacity:.58}to{opacity:1}}
+@keyframes waveArm{from{transform:rotate(-79deg)}to{transform:rotate(-109deg)}}
+@keyframes swingArm{from{transform:rotate(12deg)}to{transform:rotate(49deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@keyframes pulse{to{transform:scale(1.1)}}
+@keyframes spread{0%{opacity:.18;transform:translateX(-5px)}30%{opacity:1}73%{opacity:.5}100%{opacity:.18;transform:translateX(6px)}}
+@keyframes chase{0%,100%{opacity:1}50%{opacity:.52}}
 </style>
 </head>
 <body>
@@ -128,13 +327,220 @@ dialog button{width:100%;height:44px;border-radius:12px;background:#323836;color
    </svg>
    <div><h1>DTMF Pad</h1><small>for UIAPduino</small></div>
   </div>
-  <div class="grill" aria-hidden="true"></div>
+  <button id="look" type="button" aria-label="ロボットとLEDツリーの画面に切り替える">
+   <svg class="classic-only" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <rect x="3" y="6" width="18" height="15" rx="5"/><path d="M12 6V3M1 12v3m22-3v3M8 12v2m8-2v2M10 17h4"/><circle cx="12" cy="2.5" r="1"/>
+   </svg>
+   <span class="classic-only">ロボット</span>
+   <svg class="robot-only" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 5L3 11l6 6M3 11h12a6 6 0 0 1 6 6v2"/>
+   </svg>
+   <span class="robot-only">標準</span>
+  </button>
   <button id="help" aria-label="使い方" aria-haspopup="dialog">
    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
     <path d="M8 8a4 4 0 1 1 6.2 3.34Q12 12.7 12 15M12 19h.01"/>
    </svg>
   </button>
  </header>
+ <section id="workshop" aria-label="ロボットとLEDツリーの動作イメージ">
+ <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="scene" viewBox="0 0 760 368" width="760" height="368" role="img" aria-label="左のスマホから音が右に広がり、UIAPduinoを載せたロボットとLEDツリーが反応するイメージ">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111a42"/><stop offset=".63" stop-color="#283666"/><stop offset="1" stop-color="#5268a2"/></linearGradient>
+ <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#475684"/><stop offset="1" stop-color="#273258"/></linearGradient>
+ <linearGradient id="shell" x1=".2" y1=".1" x2=".45" y2="1"><stop stop-color="white"/><stop offset=".45" stop-color="#e9f4ff"/><stop offset="1" stop-color="#99b3da"/></linearGradient>
+ <linearGradient id="orange" x2=".25" y2="1"><stop stop-color="#ffdc7b"/><stop offset=".42" stop-color="#ff9848"/><stop offset="1" stop-color="#ea5428"/></linearGradient>
+ <linearGradient id="pine" x1=".32" x2=".64" y2="1"><stop stop-color="#47efbd"/><stop offset=".57" stop-color="#13af99"/><stop offset="1" stop-color="#02636d"/></linearGradient>
+ <linearGradient id="glass" x1=".15" x2=".9" y2=".95"><stop stop-color="#264763"/><stop offset=".5" stop-color="#0c203d"/><stop offset="1" stop-color="#0b1631"/></linearGradient>
+ <linearGradient id="rim" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#e0faff"/><stop offset=".32" stop-color="#7e9ac7"/><stop offset=".62" stop-color="#47567e"/><stop offset="1" stop-color="#9fb7dc"/></linearGradient>
+ <radialGradient id="shine"><stop stop-color="#bfefff" stop-opacity=".75"/><stop offset="1" stop-color="#99eaff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gold"><stop stop-color="#ffda5c" stop-opacity=".88"/><stop offset="1" stop-color="#ffaf4d" stop-opacity="0"/></radialGradient>
+ <radialGradient id="ledAura"><stop stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="shade"><stop stop-color="#0a1233" stop-opacity=".9"/><stop offset="1" stop-color="#0a1233" stop-opacity="0"/></radialGradient>
+ <pattern id="dots" width="10" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="#122646"/></pattern>
+ <path id="spark" d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="currentColor"/>
+ <g id="pin"><rect x="-2.1" width="4.2" height="4.2" rx="1.2" fill="#f7c777"/><circle cy="2.1" r="1" fill="#172d47"/></g>
+ <g id="pcb">
+  <rect x="-50" y="-17" width="100" height="35" rx="5" fill="#0b3040" stroke="#132340" stroke-width="3"/>
+  <rect x="-50" y="-18" width="100" height="33" rx="5" fill="#077d76" stroke="#54eacf" stroke-width="1.4"/>
+  <path d="M-47 0h94M-28 13v-26M27 13v-26" stroke="#9cf6d2" opacity=".45"/>
+  <rect x="-40" y="-10" width="80" height="18" rx="3" fill="#102738"/>
+  <text x="0" y="4" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">UIAPduino</text>
+  <circle cx="45" cy="-2" r="2.8" fill="#9bff78"/><rect x="-54" y="-7" width="11" height="13" rx="1.8" fill="url(#shell)"/>
+<use xlink:href="#pin" x="-42" y="-16"/><use xlink:href="#pin" x="-35" y="-16"/><use xlink:href="#pin" x="-28" y="-16"/><use xlink:href="#pin" x="-21" y="-16"/><use xlink:href="#pin" x="-14" y="-16"/><use xlink:href="#pin" x="-7" y="-16"/><use xlink:href="#pin" x="0" y="-16"/><use xlink:href="#pin" x="7" y="-16"/><use xlink:href="#pin" x="14" y="-16"/><use xlink:href="#pin" x="21" y="-16"/><use xlink:href="#pin" x="28" y="-16"/><use xlink:href="#pin" x="35" y="-16"/><use xlink:href="#pin" x="42" y="-16"/><use xlink:href="#pin" x="-42" y="9"/><use xlink:href="#pin" x="-35" y="9"/><use xlink:href="#pin" x="-28" y="9"/><use xlink:href="#pin" x="-21" y="9"/><use xlink:href="#pin" x="-14" y="9"/><use xlink:href="#pin" x="-7" y="9"/><use xlink:href="#pin" x="0" y="9"/><use xlink:href="#pin" x="7" y="9"/><use xlink:href="#pin" x="14" y="9"/><use xlink:href="#pin" x="21" y="9"/><use xlink:href="#pin" x="28" y="9"/><use xlink:href="#pin" x="35" y="9"/><use xlink:href="#pin" x="42" y="9"/>
+ </g>
+ <g id="foot">
+  <rect x="-16" y="-29" width="32" height="28" rx="9" fill="#243963" stroke="#0b1733" stroke-width="4"/>
+  <rect x="-33" y="-9" width="66" height="20" rx="9" fill="#101d3c"/>
+  <path d="M-32 2Q-32 -17 -14 -17H12Q31 -17 32 2Z" fill="url(#shell)" stroke="#152445" stroke-width="3"/>
+  <path d="M-21 -7h15" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g id="arm">
+  <rect x="-11" y="-5" width="22" height="58" rx="11" fill="#41567b" stroke="#121e40" stroke-width="4"/>
+  <rect x="-15" y="8" width="30" height="37" rx="14" fill="url(#shell)" stroke="#101f3f" stroke-width="3"/>
+  <circle cy="2" r="17" fill="url(#orange)" stroke="#172546" stroke-width="4"/>
+  <circle cy="2" r="7" fill="#bc451c"/>
+  <circle cy="2" r="4" fill="#ffe4a1"/>
+  <path d="M-11 67C-28 45 3 34 14 51Q19 59 12 68L7 60Q7 51 0 51Q-8 51 -7 60Z" stroke="#111b39" stroke-width="3" fill="#ffab46" stroke-linejoin="round"/>
+ </g>
+</defs>
+<rect width="760" height="368" rx="26" fill="url(#sky)"/>
+<ellipse cx="623" cy="190" rx="175" ry="186" fill="url(#shine)" opacity=".28"/>
+<ellipse cx="384" cy="171" rx="191" ry="166" fill="url(#shine)" opacity=".22"/>
+<circle cx="507" cy="223" r="2" fill="#d2ecff" opacity="0.54"/><circle cx="731" cy="129" r="1.6" fill="#d2ecff" opacity="0.36"/><circle cx="386" cy="66" r="2" fill="#d2ecff" opacity="0.74"/><circle cx="42" cy="109" r="2" fill="#d2ecff" opacity="0.46"/><circle cx="481" cy="129" r="1" fill="#d2ecff" opacity="0.6"/><circle cx="214" cy="68" r="2" fill="#d2ecff" opacity="0.37"/><circle cx="478" cy="143" r="1" fill="#d2ecff" opacity="0.68"/><circle cx="639" cy="112" r="1" fill="#d2ecff" opacity="0.18"/><circle cx="81" cy="27" r="1" fill="#d2ecff" opacity="0.55"/><circle cx="422" cy="175" r="0.8" fill="#d2ecff" opacity="0.17"/><circle cx="79" cy="72" r="1" fill="#d2ecff" opacity="0.77"/><circle cx="19" cy="238" r="1" fill="#d2ecff" opacity="0.71"/><circle cx="548" cy="240" r="1" fill="#d2ecff" opacity="0.53"/><circle cx="578" cy="121" r="1" fill="#d2ecff" opacity="0.28"/><circle cx="236" cy="169" r="1" fill="#d2ecff" opacity="0.46"/><circle cx="604" cy="187" r="2" fill="#d2ecff" opacity="0.37"/><circle cx="459" cy="110" r="1" fill="#d2ecff" opacity="0.37"/><circle cx="85" cy="90" r="2" fill="#d2ecff" opacity="0.27"/><circle cx="609" cy="34" r="2" fill="#d2ecff" opacity="0.56"/><circle cx="120" cy="209" r="1.6" fill="#d2ecff" opacity="0.28"/><circle cx="513" cy="141" r="2" fill="#d2ecff" opacity="0.36"/><circle cx="284" cy="27" r="0.8" fill="#d2ecff" opacity="0.82"/><circle cx="728" cy="188" r="0.8" fill="#d2ecff" opacity="0.58"/><circle cx="395" cy="80" r="1.6" fill="#d2ecff" opacity="0.76"/><circle cx="353" cy="218" r="2" fill="#d2ecff" opacity="0.42"/><circle cx="700" cy="89" r="0.8" fill="#d2ecff" opacity="0.27"/><circle cx="604" cy="44" r="1.6" fill="#d2ecff" opacity="0.71"/><circle cx="88" cy="45" r="1" fill="#d2ecff" opacity="0.67"/><circle cx="625" cy="151" r="1" fill="#d2ecff" opacity="0.68"/><circle cx="348" cy="110" r="1" fill="#d2ecff" opacity="0.35"/><circle cx="68" cy="120" r="2" fill="#d2ecff" opacity="0.61"/><circle cx="466" cy="20" r="2" fill="#d2ecff" opacity="0.51"/><circle cx="331" cy="224" r="0.8" fill="#d2ecff" opacity="0.72"/><circle cx="516" cy="227" r="1" fill="#d2ecff" opacity="0.57"/><circle cx="54" cy="178" r="1" fill="#d2ecff" opacity="0.38"/><circle cx="723" cy="89" r="1.6" fill="#d2ecff" opacity="0.74"/><circle cx="636" cy="116" r="1.6" fill="#d2ecff" opacity="0.72"/><circle cx="147" cy="111" r="1" fill="#d2ecff" opacity="0.74"/><circle cx="170" cy="146" r="1" fill="#d2ecff" opacity="0.53"/><circle cx="307" cy="188" r="1" fill="#d2ecff" opacity="0.42"/><circle cx="658" cy="52" r="1.6" fill="#d2ecff" opacity="0.46"/><circle cx="336" cy="101" r="0.8" fill="#d2ecff" opacity="0.72"/><circle cx="230" cy="115" r="1" fill="#d2ecff" opacity="0.22"/><circle cx="676" cy="189" r="1" fill="#d2ecff" opacity="0.16"/><circle cx="83" cy="71" r="0.8" fill="#d2ecff" opacity="0.47"/><circle cx="350" cy="167" r="1" fill="#d2ecff" opacity="0.42"/><circle cx="399" cy="192" r="1.6" fill="#d2ecff" opacity="0.69"/><circle cx="710" cy="223" r="1.6" fill="#d2ecff" opacity="0.26"/><circle cx="480" cy="58" r="2" fill="#d2ecff" opacity="0.75"/><circle cx="686" cy="43" r="2" fill="#d2ecff" opacity="0.26"/><circle cx="327" cy="23" r="1" fill="#d2ecff" opacity="0.67"/><circle cx="690" cy="35" r="2" fill="#d2ecff" opacity="0.24"/><circle cx="212" cy="36" r="1" fill="#d2ecff" opacity="0.22"/><circle cx="453" cy="43" r="2" fill="#d2ecff" opacity="0.57"/><circle cx="112" cy="190" r="1" fill="#d2ecff" opacity="0.75"/><circle cx="233" cy="213" r="1" fill="#d2ecff" opacity="0.3"/><circle cx="83" cy="66" r="1" fill="#d2ecff" opacity="0.56"/><circle cx="578" cy="28" r="1.6" fill="#d2ecff" opacity="0.44"/><circle cx="58" cy="28" r="1" fill="#d2ecff" opacity="0.4"/><circle cx="452" cy="56" r="1" fill="#d2ecff" opacity="0.25"/><circle cx="221" cy="158" r="1" fill="#d2ecff" opacity="0.77"/><circle cx="202" cy="13" r="2" fill="#d2ecff" opacity="0.66"/><circle cx="216" cy="110" r="2" fill="#d2ecff" opacity="0.31"/><circle cx="118" cy="205" r="1" fill="#d2ecff" opacity="0.52"/><circle cx="740" cy="152" r="1" fill="#d2ecff" opacity="0.66"/><circle cx="78" cy="139" r="0.8" fill="#d2ecff" opacity="0.56"/><circle cx="88" cy="179" r="0.8" fill="#d2ecff" opacity="0.44"/><circle cx="218" cy="211" r="1" fill="#d2ecff" opacity="0.62"/><circle cx="343" cy="97" r="1.6" fill="#d2ecff" opacity="0.32"/><circle cx="631" cy="207" r="0.8" fill="#d2ecff" opacity="0.69"/><circle cx="231" cy="156" r="0.8" fill="#d2ecff" opacity="0.79"/><circle cx="638" cy="167" r="1" fill="#d2ecff" opacity="0.54"/><circle cx="99" cy="90" r="1" fill="#d2ecff" opacity="0.57"/><circle cx="631" cy="73" r="1.6" fill="#d2ecff" opacity="0.51"/><circle cx="572" cy="137" r="1" fill="#d2ecff" opacity="0.61"/><circle cx="261" cy="70" r="1" fill="#d2ecff" opacity="0.68"/><circle cx="714" cy="50" r="0.8" fill="#d2ecff" opacity="0.72"/><circle cx="578" cy="222" r="2" fill="#d2ecff" opacity="0.31"/><circle cx="473" cy="13" r="1" fill="#d2ecff" opacity="0.41"/><circle cx="423" cy="241" r="1.6" fill="#d2ecff" opacity="0.74"/><use xlink:href="#spark" class="twinkle" transform="translate(29 48) scale(0.64)" color="#ffe19f"/><use xlink:href="#spark" class="twinkle" transform="translate(216 35) scale(0.95)" color="#95f4ff"/><use xlink:href="#spark" class="twinkle" transform="translate(267 68) scale(0.65)" color="#ffebe6"/><use xlink:href="#spark" class="twinkle" transform="translate(319 38) scale(0.52)" color="#ffe19f"/><use xlink:href="#spark" class="twinkle" transform="translate(446 33) scale(0.76)" color="#95f4ff"/><use xlink:href="#spark" class="twinkle" transform="translate(510 96) scale(0.8)" color="#ffebe6"/><use xlink:href="#spark" class="twinkle" transform="translate(550 39) scale(0.65)" color="#ffe19f"/><use xlink:href="#spark" class="twinkle" transform="translate(705 77) scale(1)" color="#95f4ff"/><use xlink:href="#spark" class="twinkle" transform="translate(724 166) scale(0.67)" color="#ffebe6"/><use xlink:href="#spark" class="twinkle" transform="translate(20 200) scale(0.65)" color="#ffe19f"/><use xlink:href="#spark" class="twinkle" transform="translate(250 237) scale(0.76)" color="#95f4ff"/><use xlink:href="#spark" class="twinkle" transform="translate(510 266) scale(0.6)" color="#ffebe6"/>
+<path d="M0 261L23 242L49 250L91 222L208 267L266 230L315 260L441 252L501 217L601 256L675 209L738 233L760 217V311H0Z" fill="#26335e"/>
+<path d="M0 252q58 7 106 23t148-13t218 6t168-5t120-4v45H0" fill="#1d294e"/>
+<path d="M0 288H760V342Q760 368 734 368H26Q0 368 0 342Z" fill="url(#desk)"/>
+<path d="M0 288H760" stroke="#728bbd" stroke-width="3"/>
+<g fill="none" stroke="#a0dafa" opacity=".22" stroke-width="1.7">
+ <path d="M0 331H63L84 346H212L226 338H293M760 326H701L671 344H522L506 330H463M0 342H55L89 368M760 335H709L664 362H588"/>
+ <circle cx="293" cy="338" r="4"/><circle cx="463" cy="330" r="4"/><circle cx="584" cy="362" r="4"/>
+</g>
+<ellipse cx="391" cy="309" rx="134" ry="24" fill="url(#shade)"/>
+<ellipse cx="631" cy="310" rx="137" ry="24" fill="url(#shade)"/>
+<ellipse cx="118" cy="320" rx="122" ry="21" fill="url(#shade)"/>
+<!-- articulated robot -->
+<g transform="translate(391 0)">
+ <use xlink:href="#foot" x="-38" y="300"/><use xlink:href="#foot" x="38" y="300"/>
+ <g id="torso">
+  <g transform="translate(-58 222) rotate(27)"><g id="armL"><use xlink:href="#arm"/></g></g>
+  <g transform="translate(58 222) rotate(-38)"><g id="armR"><use xlink:href="#arm"/></g></g>
+  <rect x="-39" y="176" width="78" height="44" rx="14" fill="#172844"/>
+  <path d="M-58 224Q-58 205 -37 205H37Q58 205 58 224L53 263Q51 281 33 281H-33Q-51 281 -53 263Z" fill="url(#shell)" stroke="#111c39" stroke-width="4"/>
+  <rect x="-16" y="266" width="32" height="6" rx="3" fill="#243759"/>
+  <use xlink:href="#pcb" y="239" transform="scale(.93 1)"/>
+  <g id="head">
+   <path d="M0 84L-9 45" stroke="#0d1c3d" stroke-width="10"/><path d="M-2 83L-11 44" stroke="#9eb7d4" stroke-width="4"/>
+   <circle cx="-9" cy="41" r="32" fill="url(#gold)" opacity=".5"/>
+   <circle cx="-9" cy="41" r="12" fill="url(#orange)" stroke="#142141" stroke-width="3"/>
+   <circle cx="-12" cy="37" r="4" fill="#fff4c4"/>
+   <rect x="-98" y="109" width="196" height="59" rx="17" fill="url(#orange)" stroke="#12203e" stroke-width="4"/>
+   <path d="M-90 122V145M90 122V145" stroke="#ffd379" stroke-width="5" stroke-linecap="round"/>
+   <rect x="-83" y="71" width="166" height="129" rx="48" fill="url(#shell)" stroke="#121e40" stroke-width="4"/>
+   <rect x="-71" y="88" width="142" height="96" rx="36" fill="#7993b7"/>
+   <rect x="-69" y="91" width="138" height="90" rx="34" fill="url(#glass)" stroke="#102139" stroke-width="3"/>
+   <path d="M-55 113Q-49 99 -31 99H6" stroke="#6e92ac" opacity=".44" stroke-width="4" stroke-linecap="round" fill="none"/>
+   <g id="eyes">
+    <g fill="url(#shine)" opacity=".6"><circle cx="-29" cy="132" r="23"/><circle cx="29" cy="132" r="23"/></g>
+    <g fill="#76fff2"><rect x="-37" y="117" width="16" height="29" rx="8"/><rect x="21" y="117" width="16" height="29" rx="8"/></g>
+   </g>
+   <path id="smile" d="M-10 149Q0 163 10 149" fill="none" stroke="#7dfff2" stroke-width="5" stroke-linecap="round"/>
+   <path d="M-49 151h10M39 151h10" fill="none" stroke="#ff869d" stroke-width="5" stroke-linecap="round"/>
+   <path d="M-40 80H19" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  </g>
+ </g>
+</g>
+<!-- LED pine tree with controller -->
+<g transform="translate(631 0)">
+ <rect x="-27" y="220" width="54" height="71" rx="8" stroke="#13213e" stroke-width="4" fill="#955435"/>
+ <rect x="-76" y="266" width="152" height="49" rx="18" fill="#111d3d"/>
+ <rect x="-74" y="262" width="148" height="45" rx="15" fill="url(#shell)" stroke="#172341" stroke-width="3"/>
+ <use xlink:href="#pcb" y="285"/>
+ <g fill="#304257"><circle cx="-62" cy="284" r="3"/><circle cx="62" cy="284" r="3"/></g>
+<g transform="translate(0 125) scale(1.07 1.21)">
+ <path d="M-9 4Q0 -9 9 4Q43 52 97 85Q107 93 96 98Q45 111 0 109Q-52 110 -96 98Q-107 93 -97 85Q-44 52 -9 4Z" fill="url(#pine)" stroke="#123451" stroke-width="4"/>
+ <path d="M-89 85Q-53 57 -40 43" fill="none" stroke="#7cffe6" stroke-width="4" stroke-linecap="round" opacity=".53"/>
+ <path d="M-94 94Q0 111 94 94" fill="none" stroke="#053e55" stroke-width="5" opacity=".54"/>
+ </g><g transform="translate(0 89) scale(0.88 1.0)">
+ <path d="M-9 4Q0 -9 9 4Q43 52 97 85Q107 93 96 98Q45 111 0 109Q-52 110 -96 98Q-107 93 -97 85Q-44 52 -9 4Z" fill="url(#pine)" stroke="#123451" stroke-width="4"/>
+ <path d="M-89 85Q-53 57 -40 43" fill="none" stroke="#7cffe6" stroke-width="4" stroke-linecap="round" opacity=".53"/>
+ <path d="M-94 94Q0 111 94 94" fill="none" stroke="#053e55" stroke-width="5" opacity=".54"/>
+ </g><g transform="translate(0 56) scale(0.66 0.82)">
+ <path d="M-9 4Q0 -9 9 4Q43 52 97 85Q107 93 96 98Q45 111 0 109Q-52 110 -96 98Q-107 93 -97 85Q-44 52 -9 4Z" fill="url(#pine)" stroke="#123451" stroke-width="4"/>
+ <path d="M-89 85Q-53 57 -40 43" fill="none" stroke="#7cffe6" stroke-width="4" stroke-linecap="round" opacity=".53"/>
+ <path d="M-94 94Q0 111 94 94" fill="none" stroke="#053e55" stroke-width="5" opacity=".54"/>
+ </g>
+ <g fill="none" stroke="#104c58" stroke-width="3.5" stroke-linecap="round">
+  <path d="M-48 112Q3 141 45 110M-67 171Q0 205 68 163M-89 222Q-5 262 88 218"/>
+ </g>
+ <g id="lights"><g class="bulb b1" transform="translate(-40 116)" color="#ffd44f">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b0" transform="translate(-15 125)" color="#ff637b">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b2" transform="translate(14 124)" color="#58edff">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b3" transform="translate(40 115)" color="#fb91e7">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b2" transform="translate(-58 174)" color="#58edff">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b3" transform="translate(-30 183)" color="#fb91e7">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b1" transform="translate(0 185)" color="#ffd44f">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b5" transform="translate(32 180)" color="#82f385">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b0" transform="translate(58 169)" color="#ff637b">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b0" transform="translate(-79 226)" color="#ff637b">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b4" transform="translate(-53 234)" color="#fff29a">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b5" transform="translate(-25 239)" color="#82f385">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b2" transform="translate(4 241)" color="#58edff">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b0" transform="translate(32 237)" color="#ff637b">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b1" transform="translate(59 231)" color="#ffd44f">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b3" transform="translate(82 221)" color="#fb91e7">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b4" transform="translate(0 92)" color="#fff29a">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b5" transform="translate(-12 154)" color="#82f385">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b4" transform="translate(25 151)" color="#fff29a">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b2" transform="translate(-36 209)" color="#58edff">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b3" transform="translate(1 215)" color="#fb91e7">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g><g class="bulb b4" transform="translate(46 206)" color="#fff29a">
+ <circle r="18" fill="currentColor" opacity=".19"/><circle r="11" fill="currentColor" opacity=".48"/>
+ <circle r="8" fill="currentColor"/><circle cy="-1" r="5.6" fill="white" opacity=".52"/><circle cx="-2" cy="-3" r="2.7" fill="white"/></g>
+ </g>
+ <g id="star">
+  <circle cy="50" r="59" fill="url(#gold)"/>
+  <path d="M0 18L10 38L33 41L16 57L20 80L0 69L-20 80L-16 57L-33 41L-10 38Z" stroke="#ffb437" stroke-width="5" stroke-linejoin="round" fill="#ffe662"/>
+  <path d="M0 26L8 43L24 45L0 51L-17 72L-12 56L-25 44L-7 42Z" fill="#fff6ac"/>
+ </g>
+</g>
+<!-- Acoustic waves from the phone -->
+<g transform="translate(219 151)" fill="none" stroke-width="5.5" stroke-linecap="round">
+ <g id="waves" stroke="#71e9ff">
+  <path d="M0 -18Q15 0 0 18"/>
+  <path d="M16 -34Q44 0 16 34" opacity=".72"/>
+  <path d="M32 -50Q73 0 32 50" opacity=".43"/>
+ </g>
+</g>
+<!-- Handset -->
+<g transform="translate(118 182) scale(1.19)">
+ <rect x="-66" y="-110" width="132" height="226" rx="22" fill="#101833" stroke="#0c1430" stroke-width="5"/>
+ <rect x="-66" y="-114" width="132" height="226" rx="22" fill="url(#rim)"/>
+ <rect x="-62" y="-110" width="124" height="218" rx="19" fill="#090f24"/>
+ <rect x="-56" y="-99" width="112" height="196" rx="14" fill="#e1eaf1"/>
+ <rect x="-25" y="-105" width="50" height="13" rx="6" fill="#090f24"/>
+ <rect x="-14" y="-100" width="23" height="3" rx="1.5" fill="#354261"/>
+ <rect x="-50" y="-83" width="100" height="46" rx="8" fill="#102e40"/>
+ <text id="phoneText" x="0" y="-64" text-anchor="middle" font-weight="bold" font-family="Arial,sans-serif" font-size="16" fill="#8cffe2">DTMF</text>
+ <path d="M-41 -50h12l5 -4l6 8l6 -9l6 5l6 -9l6 13l6 -7l6 4l5 -3l5 2h13" stroke="#67ead4" fill="none" stroke-width="2" stroke-linejoin="round"/>
+ <g text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="14">
+<g id="mini1" transform="translate(-39 -18)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ffffff" stroke="#bac8dd"/><text y="5" fill="#273753">1</text></g><g id="mini2" transform="translate(-13 -18)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ffffff" stroke="#bac8dd"/><text y="5" fill="#273753">2</text></g><g id="mini3" transform="translate(13 -18)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ffffff" stroke="#bac8dd"/><text y="5" fill="#273753">3</text></g><g id="miniA" transform="translate(39 -18)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#384861" stroke="#bac8dd"/><text y="5" fill="white">A</text></g><g id="mini4" transform="translate(-39 9)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ffffff" stroke="#bac8dd"/><text y="5" fill="#273753">4</text></g><g id="mini5" transform="translate(-13 9)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ffffff" stroke="#bac8dd"/><text y="5" fill="#273753">5</text></g><g id="mini6" transform="translate(13 9)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ffffff" stroke="#bac8dd"/><text y="5" fill="#273753">6</text></g><g id="miniB" transform="translate(39 9)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#384861" stroke="#bac8dd"/><text y="5" fill="white">B</text></g><g id="mini7" transform="translate(-39 36)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ffffff" stroke="#bac8dd"/><text y="5" fill="#273753">7</text></g><g id="mini8" transform="translate(-13 36)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ffffff" stroke="#bac8dd"/><text y="5" fill="#273753">8</text></g><g id="mini9" transform="translate(13 36)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ffffff" stroke="#bac8dd"/><text y="5" fill="#273753">9</text></g><g id="miniC" transform="translate(39 36)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#384861" stroke="#bac8dd"/><text y="5" fill="white">C</text></g><g id="miniE" transform="translate(-39 63)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ff7640" stroke="#bac8dd"/><text y="5" fill="white">E</text></g><g id="mini0" transform="translate(-13 63)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ffffff" stroke="#bac8dd"/><text y="5" fill="#273753">0</text></g><g id="miniF" transform="translate(13 63)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#ff7640" stroke="#bac8dd"/><text y="5" fill="white">F</text></g><g id="miniD" transform="translate(39 63)"><rect x="-11" y="-11" width="22" height="23" rx="5" fill="#384861" stroke="#bac8dd"/><text y="5" fill="white">D</text></g>
+ </g>
+ <rect x="-46" y="83" width="92" height="5" rx="2.5" fill="#a0afc0"/><rect x="-46" y="83" width="53" height="5" rx="2.5" fill="#ec6633"/><circle cx="7" cy="85" r="5" fill="#22304a"/>
+ <rect x="-19" y="101" width="38" height="3" rx="1.5" fill="#b1bfd5"/>
+</g>
+</svg>
+ <aside id="workshop-qr" aria-label="スマホ用QRコード">
+  <img src="data:image/png;base64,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" width="164" height="164" alt="ロボット画面のQRコード"/>
+  <div><h2><svg width="17" height="23" viewBox="0 0 17 23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+   <rect x="2" y="1.5" width="13" height="20" rx="3"/>
+   <path d="M7 18.2h3"/>
+  </svg>スマホで開く</h2>
+  <p>カメラで読み取ると、スマホでも<br>この画面を開けます。</p>
+  <span class="url">tarosay.github.io/uiap-dtmf/#robot</span></div>
+ </aside>
+ </section>
  <section class="screen" aria-label="送信モニター">
   <div class="readout" role="status"><span class="led"></span><span id="state">待機中</span><span id="freq">DTMF</span></div>
   <svg id="trace" viewBox="0 0 360 80" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
@@ -166,8 +572,21 @@ dialog button{width:100%;height:44px;border-radius:12px;background:#323836;color
  </p>
  </div>
 </main>
+<aside class="mobile-link" aria-labelledby="mobile-title">
+ <h2 id="mobile-title">
+  <svg width="17" height="23" viewBox="0 0 17 23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+   <rect x="2" y="1.5" width="13" height="20" rx="3"/>
+   <path d="M7 18.2h3"/>
+  </svg>
+  スマホで開く
+ </h2>
+ <img width="205" height="205" alt="DTMF Pad をスマホで開くQRコード（https://tarosay.github.io/uiap-dtmf/）" src="data:image/png;base64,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">
+ <p>スマホのカメラで<br>QRコードを読み取ってください</p>
+</aside>
 <dialog id="guide" aria-labelledby="guideTitle">
  <h2 id="guideTitle">使い方</h2>
+ <p>右上の「ロボット」と「標準」で画面を切り替えられます。どちらも同じDTMF音を出します。</p>
+ <p class="robot-only note">ロボットの動きとLEDの色は、送信した音に合わせた演出です。実機の動作はUIAPduino側のプログラムで決まります。</p>
  <p>「タップして音を有効にする」が表示されたら、最初に一度タップします。</p>
  <p>スマホのスピーカーをUIAPduino側のマイクに近づけ、キーを押してください。押している間だけ、2つの周波数の音を同時に出します。</p>
  <p>短いタップで反応しないときは、まず0.2秒ほど押してみてください。別のキーを押す前に、一度指を離します。</p>
@@ -185,6 +604,55 @@ const keys = new Map();
 const symbols = {E:'＊', F:'＃'};
 let audio, master, active = null, previousVolume = 50, animation = 0, nextStart = 0;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+const robotScene = el('scene');
+const bulbs = Array.from(robotScene.querySelectorAll('.bulb'));
+const themeLink = el('look');
+const viewName = 'uiap-dtmf-view';
+let illustrated = false;
+let miniature = null;
+const colors = ['#ff6080','#ff9e45','#ffe866','#9bf865','#42efc8','#45dcff','#9990ff','#ff85dd'];
+bulbs.forEach((light,i)=>light.style.setProperty('--lag',(-.125*i)+'s'));
+
+function showSignal(key){
+  if(!illustrated) return;
+  if(miniature) miniature.classList.remove('lit');
+  miniature=key ? el('mini'+key) : null;
+  if(miniature) miniature.classList.add('lit');
+  robotScene.classList.toggle('playing',!!key);
+  el('phoneText').textContent=key ? ('DTMF '+key) : 'DTMF';
+  if(key){
+    const n=parseInt(key,16);
+    robotScene.style.setProperty('--tilt',((n%2 ? 1 : -1)*(4+n%5))+'deg');
+    bulbs.forEach((bulb,i)=>{
+      bulb.style.color=colors[(n+(i%3)*(1+Math.floor(n/8)))%colors.length];
+    });
+  }
+}
+function selectView(){
+  stopTone();
+  const mode=window.location.hash;
+  let remembered=false;
+  try {remembered=localStorage.getItem(viewName)==='robot';} catch {}
+  illustrated= mode==='#robot' || (mode!=='#standard' &&
+    (window.location.pathname.endsWith('/robot.html') || remembered));
+  document.body.classList.toggle('robot',illustrated);
+  document.querySelector('meta[name=theme-color]').setAttribute('content',illustrated?'#121c3d':'#e7e7e1');
+  themeLink.setAttribute('aria-label',illustrated ? '標準の画面に切り替える' : 'ロボットとLEDツリーの画面に切り替える');
+  document.title=illustrated ? 'ロボットとLEDツリー | DTMF Pad for UIAPduino' : 'DTMF Pad for UIAPduino';
+  if(mode==='#robot' || mode==='#standard'){
+    try {localStorage.setItem(viewName,illustrated?'robot':'standard');} catch {}
+  }
+  display();
+}
+themeLink.onclick=()=>{
+  stopTone();
+  window.location.hash=illustrated?'#standard':'#robot';
+};
+window.addEventListener('hashchange',()=>{
+  selectView();
+  window.scrollTo(0,0);
+});
 
 // The idle trace is decorative. During playback, plot the two-tone sum.
 function draw(t=0) {
@@ -215,11 +683,12 @@ function display(error=false){
   screenPanel.classList.toggle('live',!!sounding && !muted);
   el('state').textContent = error ? '再生できません' : muted ? '消音中' :
     active ? (sounding ? '送信中  ' : '準備中  ')+active.key : '待機中';
-  el('freq').textContent = active ? active.low+' + '+active.high+' Hz' : 'DTMF';
+  el('freq').textContent = active ? active.low+' + '+active.high+' Hz' : (illustrated?'DTMF  /  UIAPduino':'DTMF');
   el('hint').textContent = error ? '音声設定を確認して再度押してください' :
     muted ? '音量を上げると音が鳴ります' : 'キーを押している間、音が鳴ります';
   cancelAnimationFrame(animation);
-  draw();
+  if(illustrated) showSignal(sounding && !muted && !error ? active.key : null);
+  else draw();
 }
 
 function setLevel(save=true){
@@ -381,6 +850,7 @@ try {
   const saved=localStorage.getItem('uiap-dtmf-volume');
   if(saved!==null && /^([0-9]{1,2}|100)$/.test(saved)) volume.value=saved;
 } catch {}
+selectView();
 setLevel(false);
 </script>
 </body>
